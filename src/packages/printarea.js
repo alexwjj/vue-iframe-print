@@ -34,13 +34,15 @@ export default class {
     const paWindow = PAWindow.win;
     const _loaded = () => {
       paWindow.focus();
-      paWindow.print();
-      try {
-        const box = document.getElementById(this.settings.id);
-        box.parentNode.removeChild(box);
-      } catch (e) {
-        console.log(e);
-      }
+      setTimeout(() => {
+        paWindow.print();
+        try {
+          const box = document.getElementById(this.settings.id);
+          box.parentNode.removeChild(box);
+        } catch (e) {
+          console.log(e);
+        }
+      }, 500);
     };
     if (window.ActiveXObject) {
       console.log('IE Print');
